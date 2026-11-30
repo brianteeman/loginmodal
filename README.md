@@ -52,7 +52,7 @@ The plugin does not provide a login form of its own. It displays the Joomla modu
 
 ## Requirements
 
-- Joomla 4, 5 or 6.
+- Joomla 6.
 - A frontend template using Joomla's Bootstrap modal functionality.
 - The System - Login Modal plugin enabled.
 - A published Login module assigned to the `modal` module position.
