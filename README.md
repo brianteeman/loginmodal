@@ -8,7 +8,8 @@ A Joomla system plugin that displays the site's login module in a Bootstrap moda
 - Supports both login and logout links.
 - Uses Joomla's Bootstrap modal functionality.
 - Allows the link selector to be customised in the plugin configuration.
-- Uses a standard Joomla module position, so the login form itself remains a normal Joomla login module.
+- Uses a standard Joomla module position, so the login form itself remains a normal Joomla Login module.
+- Uses Joomla's namespaced plugin architecture.
 
 ## Installation
 
@@ -25,7 +26,7 @@ The plugin only adds the modal behaviour when a published module is found in the
 
 ## Configuration
 
-The plugin has one configuration option: **CSS Selector**.
+The plugin has one configuration option: **Selector**.
 
 By default, the selector is:
 
@@ -39,13 +40,13 @@ You can change the selector to match the login and logout links used by your tem
 
 ## How It Works
 
-The plugin runs on the frontend only and only for HTML documents.
+The plugin uses Joomla's namespaced plugin architecture. The service provider registers the `LoginModal` extension class, which implements `SubscriberInterface` and subscribes to three frontend rendering events:
 
-During page dispatch, it checks for modules published in the `modal` position. If at least one is found, it loads Joomla's `bootstrap.modal` web asset and adds the configured selector behaviour to matching links.
+- `onAfterDispatch` checks for modules in the `modal` position and, when found, loads Joomla's `bootstrap.modal` web asset and adds the configured selector behaviour to matching links.
+- `onBeforeRender` renders the modal markup and the modules assigned to the `modal` position.
+- `onAfterRender` appends the modal markup immediately before the closing `</body>` tag.
 
-Before the document is rendered, the plugin builds the modal markup and renders every module published in the `modal` position inside its body. The completed modal is then appended immediately before the closing `</body>` tag.
-
-The modal title is **Login** for guests and **Logout** for authenticated visitors.
+The plugin runs only on frontend HTML documents. The modal title is **Login** for guests and **Logout** for authenticated visitors.
 
 The plugin does not provide a login form of its own. It displays the Joomla module you publish in the `modal` position.
 
@@ -64,9 +65,7 @@ The plugin manifest registers an update server pointing to [manifest.xml](manife
 
 Joomla reads this XML to discover the available plugin version and download URL. The download URL points to the installable ZIP attached to the latest [GitHub Release](https://github.com/brianteeman/loginmodal/releases).
 
-The release ZIP is the Joomla installation package. The automatically generated GitHub source archives are not installable plugin packages.
-
-The update metadata does not use a SHA-256 checksum. Keep the version in `loginmodal.xml` and `manifest.xml` in sync with the release tag.
+The release ZIP is the Joomla installation package. The automatically generated GitHub source archives are not installable plugin packages. The update metadata does not use a SHA-256 checksum.
 
 ## Building a New Release
 
@@ -77,19 +76,19 @@ For each new release:
 1. Make and test the changes on a development branch.
 2. Merge the changes into `main`.
 3. Update the extension version in both places:
-   - `loginmodal.xml` — the plugin manifest's `<version>` value.
+   - `plg_system_loginmodal/loginmodal.xml` — the plugin manifest's `<version>` value.
    - `manifest.xml` — the `<version>` value inside the update entry.
 4. Commit and push those version changes to `main`.
-5. Create a Git tag using the same version, prefixed with `v`. For example, for version `1.0.4`:
+5. Create a Git tag using the same version, prefixed with `v`. For example, for version `2.0.1`:
 
    ```bash
    git checkout main
    git pull
-   git tag v1.0.4
-   git push origin v1.0.4
+   git tag v2.0.1
+   git push origin v2.0.1
    ```
 
-6. GitHub Actions runs automatically when the tag is pushed. It checks out the tagged source, builds `plg_system_loginmodal.zip` from the plugin manifest, PHP file and language files, and attaches the package to the matching GitHub Release. If the release does not already exist, the workflow creates it with a title in the format **Login Modal Plugin v1.0.4**, using the actual tag name in place of `v1.0.4`.
+6. GitHub Actions runs automatically when the tag is pushed. It checks out the tagged source, builds `plg_system_loginmodal.zip`, and attaches the package to the matching GitHub Release. If the release does not already exist, the workflow creates it with a title in the format **Login Modal Plugin v2.0.1**, using the actual tag name in place of `v2.0.1`.
 
 ### Manual release steps
 
@@ -97,6 +96,6 @@ No manual ZIP creation or upload is normally required. Check the workflow run un
 
 If a GitHub Release was created manually before the workflow ran, the workflow uploads the package to that existing release and replaces an asset with the same filename if necessary.
 
-To run the workflow manually (for example, to retry packaging an existing tag), open **Actions → Build and publish plugin release → Run workflow**, enter the tag (such as `v1.0.4`), and start the run. The tag must already exist and point to the source you want to package.
+To run the workflow manually (for example, to retry packaging an existing tag), open **Actions → Build and publish plugin release → Run workflow**, enter the tag (such as `v2.0.0`), and start the run. The tag must already exist and point to the source you want to package.
 
-After publishing, Joomla can discover the new version through its extension update check. The update XML always downloads the ZIP from the latest GitHub Release, so keep the plugin manifest version, update XML version, and release tag in sync.
+After publishing, Joomla can discover the new version through its extension update check. Keep the plugin manifest version, update XML version, and release tag in sync.
