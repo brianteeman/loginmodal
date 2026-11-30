@@ -8,17 +8,17 @@
  * @license     GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace Joomla\\Plugin\\System\\LoginModal\\Extension;
+namespace Joomla\Plugin\System\LoginModal\Extension;
 
-use Joomla\\CMS\\Application\\CMSApplicationInterface;
-use Joomla\\CMS\\Document\\HtmlDocument;
-use Joomla\\CMS\\Factory;
-use Joomla\\CMS\\Helper\\ModuleHelper;
-use Joomla\\CMS\\Language\\Text;
-use Joomla\\CMS\\Plugin\\CMSPlugin;
-use Joomla\\Event\\SubscriberInterface;
+use Joomla\CMS\Application\CMSApplicationInterface;
+use Joomla\CMS\Document\HtmlDocument;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Helper\ModuleHelper;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Plugin\CMSPlugin;
+use Joomla\Event\SubscriberInterface;
 
-\\defined('_JEXEC') or die;
+\defined('_JEXEC') or die;
 
 /**
  * Login Modal system plugin.
