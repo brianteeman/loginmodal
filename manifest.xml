@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <updates>
 	<update>
 		<name>Login Modal</name>
@@ -8,7 +9,7 @@
 		<client>site</client>
 		<version>1.0.3</version>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/brianteeman/loginmodal/releases/download/1.0.3/plg_system_loginmodal.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/brianteeman/loginmodal/releases/latest/download/plg_system_loginmodal.zip</downloadurl>
 		</downloads>
 		<tags>
 			<tag>stable</tag>
@@ -19,6 +20,5 @@
 		<maintainer>Brian Teeman</maintainer>
 		<maintainerurl>https://brian.teeman.net</maintainerurl>
 		<targetplatform name="joomla" version="4.[01234]|5.[01234]|6.[01234]"/>
-		<sha256>ECB05BAACE70C615F47681524B6985ACA42E69265B0BD64CBDDF8D0CEDC3EFA0</sha256>
 	</update>
 </updates>
