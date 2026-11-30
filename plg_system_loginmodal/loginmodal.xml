@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+    <name>PLG_SYSTEM_LOGINMODAL</name>
+    <author>Brian Teeman</author>
+    <authorEmail>brian@teeman.net</authorEmail>
+    <authorUrl>https://brian.teeman.net</authorUrl>
+    <creationDate>November 2026</creationDate>
+    <copyright>(C) 2026 Brian Teeman</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <version>2.0.0</version>
+    <description>PLG_SYSTEM_LOGINMODAL_XML_DESCRIPTION</description>
+    <namespace path="src">Joomla\\Plugin\\System\\LoginModal</namespace>
+    <files>
+        <folder plugin="loginmodal">services</folder>
+        <folder>src</folder>
+    </files>
+    <languages>
+        <language tag="en-GB">language/en-GB/plg_system_loginmodal.ini</language>
+        <language tag="en-GB">language/en-GB/plg_system_loginmodal.sys.ini</language>
+        <language tag="es-ES">language/es-ES/plg_system_loginmodal.ini</language>
+        <language tag="es-ES">language/es-ES/plg_system_loginmodal.sys.ini</language>
+    </languages>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field
+                    name="selector"
+                    type="text"
+                    label="PLG_SYSTEM_LOGINMODAL_SELECTOR_LABEL"
+                    description="PLG_SYSTEM_LOGINMODAL_SELECTOR_DESC"
+                    default="a[href*=&quot;login&quot;], a[href*=&quot;logout&quot;]"
+                />
+            </fieldset>
+        </fields>
+    </config>
+</extension>
