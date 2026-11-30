@@ -9,7 +9,7 @@
     <license>GNU General Public License version 2 or later</license>
     <version>2.0.0</version>
     <description>PLG_SYSTEM_LOGINMODAL_XML_DESCRIPTION</description>
-    <namespace path="src">Joomla\\Plugin\\System\\LoginModal</namespace>
+    <namespace path="src">Joomla\Plugin\System\LoginModal</namespace>
     <files>
         <folder plugin="loginmodal">services</folder>
         <folder>src</folder>
@@ -20,6 +20,9 @@
         <language tag="es-ES">language/es-ES/plg_system_loginmodal.ini</language>
         <language tag="es-ES">language/es-ES/plg_system_loginmodal.sys.ini</language>
     </languages>
+    <updateservers>
+        <server type="extension" priority="1" name="LoginModal Update Site">https://raw.githubusercontent.com/brianteeman/loginmodal/main/manifest.xml</server>
+    </updateservers>
     <config>
         <fields name="params">
             <fieldset name="basic">
