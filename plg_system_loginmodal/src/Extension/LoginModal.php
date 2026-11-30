@@ -74,13 +74,13 @@ final class LoginModal extends CMSPlugin implements SubscriberInterface
         $selector = json_encode($selector, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP);
 
         $script = <<<JS
-        document.addEventListener("DOMContentLoaded", function () {
-            document.querySelectorAll($selector).forEach((login) => {
-                login.setAttribute('data-bs-toggle', 'modal');
-                login.setAttribute('data-bs-target', '#loginModal');
-            });
-        });
-        JS;
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll($selector).forEach((login) => {
+        login.setAttribute('data-bs-toggle', 'modal');
+        login.setAttribute('data-bs-target', '#loginModal');
+    });
+});
+JS;
 
         $document->getWebAssetManager()
             ->useScript('bootstrap.modal')
